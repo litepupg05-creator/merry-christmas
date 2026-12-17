@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Aref Ruqaa", "Cairo", serif;
+  --font-body: "Cairo", system-ui, sans-serif;
+  --color-rose: #ff4d8d;
+  --color-gold: #ffd36e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #0b0720;
+  color: #fff;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #ff4d8d;
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0720;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff4d8d, #ffd36e);
+  border-radius: 8px;
+}
+
+:focus-visible {
+  outline: 3px solid #ffd36e;
+  outline-offset: 3px;
+}
+
+/* ---------- 3D extruded title ---------- */
+.title-3d {
+  color: #fff3f8;
+  text-shadow:
+    0 1px 0 #ffc2d9,
+    0 2px 0 #ff9ec3,
+    0 3px 0 #ff7aae,
+    0 4px 0 #f0538f,
+    0 5px 0 #d63a78,
+    0 6px 0 #b82a62,
+    0 7px 0 #8f1f4c,
+    0 8px 14px rgba(0, 0, 0, 0.45),
+    0 0 50px rgba(255, 77, 141, 0.65);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #ffd36e, #ff7aae 45%, #ffffff 70%, #ffd36e);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: -250% 0;
+  }
+}
+
+.glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Floating & misc animations ---------- */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.18);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+}
+.heartbeat {
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-inline-start: 3px;
+  vertical-align: text-bottom;
+  background: #b0305f;
+  animation: caret 0.8s steps(1) infinite;
+}
+
+@keyframes nameIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotateX(-70deg) scale(0.9);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.name-in {
+  animation: nameIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes scrollCue {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+/* ---------- CSS 3D gift cube (intro) ---------- */
+.scene-3d {
+  perspective: 800px;
+}
+.cube {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  transform-style: preserve-3d;
+  animation: cubeSpin 9s linear infinite;
+}
+@keyframes cubeSpin {
+  from {
+    transform: rotateX(-22deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-22deg) rotateY(360deg);
+  }
+}
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, transparent 40%, #ffd36e 40% 60%, transparent 60%),
+    linear-gradient(0deg, transparent 40%, #ffd36e 40% 60%, transparent 60%),
+    linear-gradient(135deg, #e11d58, #9f1239);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- Envelope ---------- */
+.envelope {
+  position: relative;
+  perspective: 700px;
+}
+.env-flap {
+  transform-origin: top center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.env-card:hover .env-flap,
+.env-card:focus-visible .env-flap {
+  transform: rotateX(165deg);
+}
+.env-card:hover .env-paper,
+.env-card:focus-visible .env-paper {
+  transform: translateY(-34%);
+}
+.env-paper {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s;
+}
+
+/* ---------- Letter paper ---------- */
+.paper {
+  background:
+    repeating-linear-gradient(transparent 0 33px, rgba(176, 48, 95, 0.12) 33px 34px),
+    linear-gradient(160deg, #fff8f0, #ffeef2);
+  color: #5a1a35;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-70deg) scale(0.7) translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0) scale(1) translateY(0);
+  }
+}
+.unfold {
+  animation: unfold 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: bottom center;
+}
+
+/* ---------- Flip cards ---------- */
+.flip {
+  perspective: 900px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flip.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1.5rem;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* ---------- Big wish heart ---------- */
+.wish-heart {
+  filter: drop-shadow(0 0 30px rgba(255, 60, 120, 0.8));
+  transition: transform 0.25s;
+}
+.wish-heart:active {
+  transform: scale(0.9);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
